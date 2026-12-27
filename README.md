@@ -1,9 +1,9 @@
 # YouTube Downloader
 
-Simple desktop GUI for downloading YouTube videos as **MP4** or **MP3** in all available qualities — defaulting to the highest quality provided.
+Simple desktop GUI for downloading YouTube videos as **MP4** or **MP3** — automatically using the highest available quality.
 
-- **MP4 (video)**: lists every quality available on the video (4K/2160p, 1440p, 1080p, 720p, 480p, 360p, 240p, 144p, including 60fps and HDR when offered), with **Best available** selected by default.
-- **MP3 (audio)**: extracts audio to MP3 at 320, 256, 192, 128, 96, or 64 kbps, defaulting to **Best available (320 kbps)**.
+- **MP4 (video)**: automatically downloads the highest resolution available on the video (4K/2160p, 1440p, 1080p, etc., including 60fps and HDR when offered).
+- **MP3 (audio)**: automatically downloads the best audio stream and converts it to **320 kbps MP3**.
 - **Playlists & queues**: paste a single video, Shorts link, `youtu.be` link, YouTube Music link, or playlist URL to queue and batch download.
 
 ## Requirements
@@ -37,18 +37,18 @@ Double-click `Run on Mac.command` to start the app. The launcher opens Terminal 
 
 ## Using it
 
-- Paste a YouTube URL (or click **Paste**) and press **Enter** or click **Add**.
+- Paste a YouTube URL (or click **Paste**), toggle **MP3** or **MP4**, and press **Enter** or click **Add / Convert**.
   - Watch URLs with `&list=` are treated as a single video so YouTube Mixes don't accidentally queue dozens of tracks. Paste a `/playlist?list=...` URL to add an entire playlist.
-- Select a video in the list to preview its thumbnail, channel, duration, and available qualities.
-- Choose **MP4 (video)** or **MP3 (audio)**, pick a quality (defaults to the highest available), choose **All videos** or **Selected only**, and verify the **Save to** folder (defaults to `Downloads`).
-- Click **Download** to save the files. You can click **Cancel** at any time during a fetch or download.
+- Once loaded, the preview card shows the video's thumbnail, channel, duration, and the detected highest quality that will be downloaded automatically.
+- Verify the **Save to** folder (defaults to `Downloads`) and click **Download MP4** / **Download MP3**. You can click **Cancel** at any time during a fetch or download.
+- For playlists or multiple queued videos, choose **All videos** or **Selected only**.
 - **Double-click** a queued item (or click **Open on YouTube**) to open it in your browser. Press **Delete** / **Backspace** to remove selected items.
 - Existing files are never overwritten. New files get a ` (2)` suffix instead.
 
 ## Quality notes
 
-- For **MP4**, 1080p and below prefer H.264 (`avc1`) + AAC (`m4a`) for smooth compatibility with QuickTime and Windows media players. Higher resolutions (1440p, 4K, 8K) and HDR select the best available VP9/AV1 stream and merge it with the best audio into `.mp4`.
-- For **MP3**, the highest-quality audio stream is downloaded and converted with `libmp3lame` (320 kbps default), embedding basic metadata.
+- For **MP4**, the highest available video stream is merged with the best audio stream into `.mp4` (preferring H.264 + AAC at 1080p and below, and AV1/VP9 for 1440p, 4K, 8K, and HDR).
+- For **MP3**, the highest-quality audio stream is downloaded and converted with `libmp3lame` at 320 kbps, embedding basic metadata.
 
 ## Updating `yt-dlp`
 
